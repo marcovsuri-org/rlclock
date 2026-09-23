@@ -89,6 +89,7 @@ VITE_MENU_URL=http://127.0.0.1:54321/functions/v1/getMenu
 VITE_MATCHES_URL=http://127.0.0.1:54321/functions/v1/getMatches
 VITE_UPCOMING_MATCHES_URL=http://127.0.0.1:54321/functions/v1/getUpcomingMatches
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_SUPABASE_URL=http://127.0.0.1:54321
 ```
 
 Start the dev server:
