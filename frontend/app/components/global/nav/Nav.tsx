@@ -1,14 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router';
 import useTheme, { type ThemePreference } from '~/hooks/useTheme';
+import { fetchNavLinks, type NavLink } from '~/lib/navLinks';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Lunch', href: '/lunch' },
   { label: 'Sports', href: '/sports' },
-  { label: 'Admin Dashboard', href: '/admin' },
 ];
+
+const ADMIN_LINK = { label: 'Admin Dashboard', href: '/admin' };
 
 const THEME_OPTIONS: { label: string; value: ThemePreference }[] = [
   { label: 'Light', value: 'light' },
@@ -97,6 +99,8 @@ const createStyles = (isDark: boolean, isMobile: boolean) => {
     justifyContent: 'start',
     paddingTop: '1rem',
     flex: 1,
+    minHeight: 0,
+    overflowY: 'auto',
   };
 
   const footer: React.CSSProperties = {
@@ -215,6 +219,26 @@ const Nav: React.FC<Props> = ({ isMobile, isDark, isOpen, onClose }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  const [addedLinks, setAddedLinks] = useState<NavLink[]>([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchNavLinks(controller.signal)
+      .then(setAddedLinks)
+      .catch((error) => {
+        if (!controller.signal.aborted) console.error('nav links:', error);
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const links = [
+    ...NAV_LINKS.map((link) => ({ ...link, key: link.href })),
+    ...addedLinks.map(({ id, label, url }) => ({ label, href: url, key: id })),
+    { ...ADMIN_LINK, key: ADMIN_LINK.href },
+  ];
+
   const styles = createStyles(isDark, isMobile);
   const currentYear = new Date().getFullYear();
 
@@ -263,13 +287,13 @@ const Nav: React.FC<Props> = ({ isMobile, isDark, isOpen, onClose }) => {
             </div>
 
             <div style={styles.navList}>
-              {NAV_LINKS.map(({ label, href }, i) => {
+              {links.map(({ label, href, key }, i) => {
                 const isActive = pathname === href;
                 const linkStyle = styles.createLinkStyle(isActive);
 
                 return (
                   <motion.div
-                    key={href}
+                    key={key}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.06 + i * 0.05 }}
