@@ -113,6 +113,45 @@ export type Database = {
         }
         Relationships: []
       }
+      nav_links: {
+        Row: {
+          created_at: string
+          id: number
+          label: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          label: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          label?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      notices: {
+        Row: {
+          created_at: string
+          id: number
+          message: string
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          message: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          message?: string
+        }
+        Relationships: []
+      }
       schedules: {
         Row: {
           created_at: string

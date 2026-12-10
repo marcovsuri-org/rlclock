@@ -2,7 +2,9 @@ import type { CSSProperties } from 'react';
 import { useNavigation, useOutletContext } from 'react-router';
 import AdminDashboardHeader from '~/components/admin/dashboard/AdminDashboardHeader';
 import AdminSidebar from '~/components/admin/dashboard/AdminSidebar';
+import LinksEditSection from '~/components/admin/dashboard/links/LinksEditSection';
 import MenuEditSection from '~/components/admin/dashboard/menu/MenuEditSection';
+import NoticeEditSection from '~/components/admin/dashboard/notice/NoticeEditSection';
 import ScheduleEditSection from '~/components/admin/dashboard/schedule/ScheduleEditSection';
 import PasswordChangeSection from '~/components/admin/dashboard/security/PasswordChangeSection';
 import SportsSeasonEditSection from '~/components/admin/dashboard/sports/SportsSeasonEditSection';
@@ -42,6 +44,18 @@ const dashboardSections: {
     label: 'Menu',
     title: 'Edit Menu',
     description: 'Manage the menu sections and items that appear in RL Clock.',
+  },
+  {
+    id: 'notice-editor',
+    label: 'Notice',
+    title: 'Edit Notice',
+    description: 'Manage the notice shown at the top of RL Clock.',
+  },
+  {
+    id: 'links-editor',
+    label: 'Links',
+    title: 'Edit Sidebar Links',
+    description: 'Manage the links in the RL Clock sidebar.',
   },
   {
     id: 'password-change',
@@ -116,6 +130,8 @@ export default function AdminDashboard() {
             <ScheduleEditSection isDark={isDark} />
             <SportsSeasonEditSection isDark={isDark} />
             <MenuEditSection isDark={isDark} />
+            <NoticeEditSection isDark={isDark} />
+            <LinksEditSection isDark={isDark} />
             <PasswordChangeSection isDark={isDark} />
           </div>
         </div>
